@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RD // WARNING</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #0a0202;
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: opacity 0.5s ease;
+        }
+
+        .notice {
+            width: 90vw;
+            max-width: 380px;
+            border: 2px solid #ff2a2a;
+            background: rgba(35, 0, 0, 0.9);
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .notice-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #ffffff;
+            background: #ff2a2a;
+            padding: 8px;
+            margin-bottom: 18px;
+        }
+
+        .notice-body {
+            font-size: 0.95rem;
+            font-weight: 800;
+            line-height: 1.9;
+            color: #ffffff;
+        }
+
+        .notice-body .num {
+            color: #ff2a2a;
+        }
+    </style>
+</head>
+<body>
+    <div class="notice">
+        <div class="notice-title">⚠ WARNING ⚠</div>
+        <div class="notice-body">
+            पुराना WhatsApp नंबर बंद हो गया है<br>
+            नया नंबर ये है <span class="num">+91 92420 86640</span><br>
+            अब इसी में Contact करे धन्यवाद!
+        </div>
+    </div>
+
+    <script>
+        // Exact same total timing as original: 400 + 2000 + 800 + 500 = 3700ms
+        const INITIAL_DELAY = 400;      // 0.4s
+        const LOADING_TIME = 2000;      // 2.0s
+        const POST_WAIT = 800;          // 0.8s
+        const FADE_TIME = 500;          // 0.5s
+
+        setTimeout(() => {
+            setTimeout(() => {
+                document.body.style.opacity = '0';
+                document.body.style.transition = `opacity ${FADE_TIME/1000}s ease`;
+
+                setTimeout(() => {
+                    window.location.href = 'main-panel.html';
+                }, FADE_TIME);
+
+            }, POST_WAIT);
+        }, INITIAL_DELAY + LOADING_TIME);
+    </script>
+</body>
+</html>
